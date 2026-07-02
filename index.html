@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statement of Work & Client Proposal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="doc-header">
+      <h1>Statement of Work &amp; Client Proposal</h1>
+    </header>
+
+    <!-- Section 1 -->
+    <section class="section">
+      <h2>1. Executive Summary</h2>
+      <hr class="section-line">
+
+      <h3>1.1 The Execution Plan</h3>
+      <p>This Statement of Work (SOW) details the technical architecture, timeline, and financial investment required to bring your vision of a next-generation service marketplace to life. Rather than re-stating the business problem, this document focuses strictly on execution: what we are building, how we will build it, and the associated costs.</p>
+
+      <h3>1.2 Core Platform Components</h3>
+      <p>We will deliver a custom-branded, end-to-end ecosystem fully owned by your organization. This includes:</p>
+      <ul>
+        <li>A high-performance, SEO-optimized web application for homeowners.</li>
+        <li>A comprehensive business management web portal for tradespeople.</li>
+        <li>A powerful Admin back-office to handle vetting, dispute resolution, and subscription management.</li>
+      </ul>
+
+      <h3>1.3 Delivery Objectives</h3>
+      <ul>
+        <li><strong>Launch:</strong> Deliver a market-ready MVP web platform within 20 weeks of project kickoff.</li>
+        <li><strong>Monetization:</strong> Implement a robust, tiered subscription billing engine (via Stripe) for tradespeople from Day 1.</li>
+        <li><strong>SEO Dominance:</strong> Architect the web platform using Next.js (Server-Side Rendering) to guarantee flawless SEO indexation of thousands of regional trade profiles (e.g., "Electricians in London").</li>
+      </ul>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section">
+      <h2>2. Scope of Work</h2>
+      <hr class="section-line">
+
+      <h3>2.1 In-Scope Deliverables</h3>
+      <ul>
+        <li><strong>UI/UX Design:</strong> Complete wireframing, prototyping, and high-fidelity UI design for all portals.</li>
+        <li><strong>Homeowner Web Portal:</strong> Search engine, trade profiles, review submission, and quote requesting.</li>
+        <li><strong>Tradesperson Web Portal:</strong> Onboarding workflow, profile editing, lead management, and billing.</li>
+        <li><strong>Admin Dashboard:</strong> User moderation, document vetting workflows, and financial reporting.</li>
+        <li><strong>Cloud Infrastructure:</strong> Setup on AWS/GCP, including database architecture, load balancing, and CI/CD pipelines.</li>
+        <li><strong>Third-Party Integrations:</strong> Stripe (Payments), Twilio (SMS), SendGrid (Email), Google Maps (Geospatial search), Onfido (Identity Verification).</li>
+        <li><strong>SEO &amp; Content Marketing:</strong> Comprehensive SEO strategy, keyword research, meta tag creation, and ongoing content writing for blogs and regional pages to dominate local search rankings.</li>
+      </ul>
+
+      <h3>2.2 Out-of-Scope (Not Included)</h3>
+      <div class="callout">
+        <p><strong>Note:</strong> The following items are explicitly excluded from this SOW and require a separate agreement if requested.</p>
+      </div>
+      <ul>
+        <li><strong>Paid advertising management</strong> (Google Ads, Facebook Ads).</li>
+        <li><strong>Physical vetting of tradespeople</strong> (The platform handles document uploads; manual verification is the responsibility of your internal admin team).</li>
+        <li><strong>Tradesperson Mobile App:</strong> Cross-platform Flutter app for iOS &amp; Android (push notifications, in-app chat) — not included in this SOW.</li>
+        <li><strong>A mobile application for Homeowners</strong> (The Homeowner experience will be a Mobile-Optimized Responsive Web App).</li>
+        <li><strong>Developer Accounts:</strong> The client is responsible for providing fully verified business Apple App Store and Google Play Console accounts prior to launch. While our team will assist with the technical submission of the apps, we are not responsible for procuring business registration documents, DUNS numbers, or resolving legal entity verification delays with Apple/Google.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section">
+      <h2>3. Detailed Functional Requirements</h2>
+      <hr class="section-line">
+
+      <h3>3.1 Homeowner Journey (Consumer Facing)</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Geospatial Search Engine</td><td>Users can search by Trade Category (e.g., Plumber) and Location/Postcode. The system uses radius-based logic (e.g., within 10 miles) to return results.</td></tr>
+          <tr><td>Trade Profiles</td><td>Detailed views containing business name, bio, photo galleries, verified review score, background check status, and contact information.</td></tr>
+          <tr><td>Quote Request System</td><td>A wizard for homeowners to describe their job, attach photos, and send requests directly to one or multiple tradespeople.</td></tr>
+          <tr><td>Review System</td><td>Homeowners can leave reviews (1-5 stars) and text. A moderation layer prevents spam and ensures only verified customers review.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout note-box">
+        <p><strong>Note — Geospatial Search (Technical Transparency):</strong> Our search implementation will use Google's Places/Maps APIs, which come with certain platform-level constraints — for example, a 50km maximum search radius per query, a cap of ~60 results per search, and usage-based pricing beyond Google's free monthly credit. We're confident building this using Google's documented capabilities, but exact real-world performance — search accuracy, speed at scale, and ongoing cost — can only be fully validated once we build and practically test it against live data during development. We'll share findings and any recommended adjustments as soon as we reach that stage.</p>
+      </div>
+
+      <h3>3.2 Tradesperson Journey (B2B Facing)</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Onboarding &amp; Vetting</td><td>Multi-step wizard to upload ID, Public Liability Insurance, and professional certifications. Accounts remain "Pending" until Admin approval.</td></tr>
+          <tr><td>Lead Management (Web)</td><td>Inbox to receive quote requests. Trades receive SMS notifications when a lead matches their category and radius.</td></tr>
+          <tr><td>Subscription Management</td><td>Integration with Stripe. Trades can upgrade/downgrade tiers (e.g., Basic, Pro, Premium) which affects their search ranking visibility.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout note-box">
+        <p><strong>Note — Tradesperson Onboarding &amp; Verification:</strong> We will fully build the tradesperson account creation and document upload/verification workflow as scoped above. As our delivery team is based in India, practically validating the verification flow end-to-end for your target market (correct ID formats, regional document types, and acceptance rules) will require your support — for example, sharing sample/test documents relevant to your region, or providing sandbox access to a verification vendor for that market. This ensures the flow is tested realistically, not just theoretically.</p>
+        <p><strong>Note — Tradesperson Portal (Practical Validation):</strong> We have not yet seen the tradesperson portal live in a production environment. Full practical validation of workflows, edge cases, and real-world behaviour will only be possible once we build and test against live data during development.</p>
+      </div>
+
+      <h3>3.3 Admin Back-Office (Internal)</h3>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vetting Queue</td><td>Review documents, approve/reject applications, trigger welcome emails.</td></tr>
+          <tr><td>Dispute &amp; Moderation</td><td>Flagged review handling, account suspension, complaint management.</td></tr>
+          <tr><td>Guarantee Claims</td><td>Dashboard to process homeowner guarantee claims and track payouts.</td></tr>
+          <tr><td>Content CMS</td><td>Publish SEO articles, cost guides, and blog posts to the Advice Centre.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="section">
+      <h2>4. Non-Functional Requirements &amp; Architecture</h2>
+      <hr class="section-line">
+
+      <h3>4.1 Technology Stack</h3>
+      <p>The platform will be built using modern, scalable, enterprise-grade technologies:</p>
+      <ul>
+        <li><strong>Frontend (SEO Critical):</strong> Next.js (React) with Server-Side Rendering (SSR). This is non-negotiable for ensuring Google crawls and indexes millions of local trade pages.</li>
+        <li><strong>Backend API:</strong> Node.js (NestJS framework) for highly scalable microservices.</li>
+        <li><strong>Database:</strong> PostgreSQL for transactional data (users, payments) and Elasticsearch for lightning-fast radius/location-based search queries.</li>
+        <li><strong>Hosting:</strong> Amazon Web Services (AWS) utilizing EC2, S3 for images, and RDS for databases.</li>
+      </ul>
+
+      <h3>4.2 Security &amp; Compliance</h3>
+      <ul>
+        <li><strong>Data Protection (GDPR/CCPA):</strong> Full compliance regarding user data deletion requests, cookie consent, and PII encryption at rest and in transit (TLS 1.2+).</li>
+        <li><strong>Payment Security:</strong> No credit card data will touch our servers. All financial transactions are tokenized and processed via Stripe (PCI-DSS compliant).</li>
+        <li><strong>Authentication:</strong> Secure JWT (JSON Web Tokens) with optional Multi-Factor Authentication (MFA) for Admin accounts.</li>
+      </ul>
+
+      <h3>4.3 Performance Parameters</h3>
+      <ul>
+        <li><strong>Page Load Speed:</strong> Consumer-facing pages must achieve a Google Lighthouse performance score of 90+ (First Contentful Paint &lt; 1.5s).</li>
+        <li><strong>Uptime:</strong> Infrastructure designed for 99.9% high availability using load balancers.</li>
+      </ul>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="section">
+      <h2>5. Project Methodology &amp; Timeline</h2>
+      <hr class="section-line">
+
+      <h3>5.1 Agile Methodology</h3>
+      <p>We operate on a 2-week Agile Sprint cycle. The client will have access to a staging environment to review progress at the end of every sprint, ensuring full transparency and avoiding "end-of-project surprises."</p>
+
+      <h3>5.2 Milestone Timeline (Est. 20 Weeks)</h3>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Milestone Name</th><th>Key Deliverables</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Phase 1</td><td>Discovery &amp; Design</td><td>Brand guidelines, interactive UI/UX wireframes (Figma), database schema approval.</td><td>4 Weeks</td></tr>
+          <tr><td>Phase 2</td><td>Foundation &amp; Admin</td><td>Cloud infrastructure setup, user authentication, and Admin Vetting Back-Office MVP.</td><td>5 Weeks</td></tr>
+          <tr><td>Phase 3</td><td>Tradesperson Portal</td><td>Web onboarding, profile management, and Stripe subscription integration.</td><td>4 Weeks</td></tr>
+          <tr><td>Phase 4</td><td>Homeowner Search</td><td>Next.js frontend, Elasticsearch integration, search filters, and profile views.</td><td>5 Weeks</td></tr>
+          <tr><td>Phase 5</td><td>UAT, QA &amp; Launch</td><td>Penetration testing, load testing, and production deployment.</td><td>2 Weeks</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="section">
+      <h2>6. Investment &amp; Resource Allocation</h2>
+      <hr class="section-line">
+
+      <p class="intro-text">The following is a transparent breakdown of the hours required to build this enterprise platform, utilizing a specialized offshore development team in India. Blended development rate is calculated at standard premium offshore rates ($10/hr).</p>
+
+      <h3>6.1 Development Team — Hourly Breakdown</h3>
+      <table class="budget-table">
+        <colgroup>
+          <col class="col-role">
+          <col class="col-resp">
+          <col class="col-hours">
+          <col class="col-cost">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Role / Resource</th>
+            <th>Primary Responsibilities</th>
+            <th>Est. Hours</th>
+            <th>Total Cost (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Project Manager</td>
+            <td>Scrum master, client communication, sprint planning, requirements.</td>
+            <td>180</td>
+            <td>$900</td>
+          </tr>
+          <tr>
+            <td>Solutions Architect</td>
+            <td>System design, DB architecture, cloud setup, API design, security.</td>
+            <td>160</td>
+            <td>$1,600</td>
+          </tr>
+          <tr>
+            <td>UI/UX Designer</td>
+            <td>User journeys, wireframes, high-fidelity Figma designs (all web portals).</td>
+            <td>132</td>
+            <td>$650</td>
+          </tr>
+          <tr>
+            <td>Sr. Backend Developer</td>
+            <td>Node.js APIs, Elasticsearch, Stripe Connect, Admin portal logic.</td>
+            <td>500</td>
+            <td>$5,000</td>
+          </tr>
+          <tr>
+            <td>Sr. Frontend Developer</td>
+            <td>Next.js homeowner portal, React tradesperson dashboard, CMS.</td>
+            <td>600</td>
+            <td>$6,000</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2"><strong>TOTAL DEVELOPMENT INVESTMENT:</strong></td>
+            <td><strong>1,572 hrs</strong></td>
+            <td><strong>$14,150 USD</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout note-box">
+        <p><strong>Note — Hosting &amp; Third-Party:</strong> AWS infrastructure, Stripe fees, Twilio/SendGrid, and domain costs are paid directly by the client and not included above.</p>
+      </div>
+
+      <h3>6.2 Additional Services — Monthly Estimates (Not Locked)</h3>
+      <div class="callout warning-box">
+        <p>The following services are <strong>not included</strong> in the fixed development estimate above. These are approximate monthly charges and <strong>cannot be 100% locked</strong> at this stage — final amounts will vary based on scope at the time of engagement.</p>
+        <ul>
+          <li><strong>QA Engineer:</strong> ~₹45,000/month (~$540 USD/month) — primarily during UAT and pre-launch phases.</li>
+          <li><strong>DevOps Engineer:</strong> ~₹50,000/month (~$600 USD/month) — infrastructure maintenance and deployment support.</li>
+          <li><strong>Content Writer:</strong> ~₹50,000/month (~$600 USD/month) — can be engaged from Day 1 if needed; however, full content production typically happens after the website is complete.</li>
+          <li><strong>SEO Specialist:</strong> ~₹50,000/month (~$600 USD/month) — technical SEO architecture will be built into the code during development; real SEO work (keyword campaigns, link building, ongoing optimization) begins <strong>only after the website is fully complete</strong>. Final agreed fixed amount or monthly charges will be based on prevailing rates at that time and may vary up or down.</li>
+        </ul>
+        <p><em>We have provided these approximate monthly figures for planning purposes. Actual engagement terms will be finalized closer to the relevant project phase.</em></p>
+      </div>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="section">
+      <h2>7. Payment Terms &amp; Acceptance Criteria</h2>
+      <hr class="section-line">
+
+      <h3>7.1 Payment Schedule</h3>
+      <ul>
+        <li><strong>20% Retainer:</strong> Due upon signature of this SOW (Kickoff).</li>
+        <li><strong>20% Milestone 1:</strong> Upon approval of Phase 1 (UI/UX Design &amp; Architecture).</li>
+        <li><strong>20% Milestone 2:</strong> Upon delivery of Phase 3 (Tradesperson Portal &amp; Admin).</li>
+        <li><strong>20% Milestone 3:</strong> Upon delivery of Phase 4 (Homeowner Portal).</li>
+        <li><strong>20% Final Payment:</strong> Due upon final UAT approval and Production Launch.</li>
+      </ul>
+
+      <h3>7.2 Acceptance Criteria (UAT)</h3>
+      <p>At the end of development, the client will have a 14-day User Acceptance Testing (UAT) period. A deliverable is considered "Accepted" when it meets the functional requirements outlined in Section 3 and is free of critical blockers. Change requests outside the scope of Section 3 will be billed at an hourly rate via a formal Change Request process.</p>
+
+      <h3>7.3 Intellectual Property</h3>
+      <p>Upon receipt of the final payment, 100% of the Intellectual Property (IP), including all source code, design assets, and database schemas, will be transferred to the client. The development team claims no ownership over the final product.</p>
+    </section>
+
+    <!-- Section 8 -->
+    <section class="section">
+      <h2>8. High-Level Project Summary</h2>
+      <hr class="section-line">
+
+      <div class="callout summary-box">
+        <p><strong>The Tech:</strong> Next.js-powered responsive web platform with NestJS backend — fully optimized for SEO, mobile browsers, and scalable growth. No native mobile apps; all experiences delivered via responsive web.</p>
+        <p><strong>The Value:</strong> Full ownership of revenue, user data, and SEO — scale without recurring vendor platform fees.</p>
+        <p><strong>The Investment:</strong> Core development at <strong>$14,150 USD</strong> (1,572 hrs) over a transparent 20-week Agile timeline. Additional QA, DevOps, content, and SEO services quoted separately on approximate monthly basis.</p>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p>Confidential — Prepared for client review</p>
+    </footer>
+  </div>
+</body>
+</html>

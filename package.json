@@ -1,0 +1,9 @@
+{
+  "name": "proposal-website",
+  "version": "1.0.0",
+  "description": "Service Marketplace SOW Proposal",
+  "scripts": {
+    "start": "npx --yes serve . -p 3000",
+    "dev": "npx --yes serve . -p 3000"
+  }
+}
