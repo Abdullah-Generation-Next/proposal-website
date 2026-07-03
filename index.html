@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statement of Work & Client Proposal</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
   <div class="container">
@@ -52,25 +53,27 @@
         <li><strong>SEO &amp; Content Marketing:</strong> Comprehensive SEO strategy, keyword research, meta tag creation, and ongoing content writing for blogs and regional pages to dominate local search rankings.</li>
       </ul>
 
-      <h3>2.2 Out-of-Scope (Not Included)</h3>
-      <div class="callout">
-        <p><strong>Note:</strong> The following items are explicitly excluded from this SOW and require a separate agreement if requested.</p>
+      <div class="subsection-block page-start">
+        <h3>2.2 Out-of-Scope (Not Included)</h3>
+        <div class="callout">
+          <p><strong>Note:</strong> The following items are explicitly excluded from this SOW and require a separate agreement if requested.</p>
+        </div>
+        <ul>
+          <li><strong>Paid advertising management</strong> (Google Ads, Facebook Ads).</li>
+          <li><strong>Physical vetting of tradespeople</strong> (The platform handles document uploads; manual verification is the responsibility of your internal admin team).</li>
+          <li><strong>Tradesperson Mobile App:</strong> Cross-platform Flutter app for iOS &amp; Android (push notifications, in-app chat) — not included in this SOW.</li>
+          <li><strong>A mobile application for Homeowners</strong> (The Homeowner experience will be a Mobile-Optimized Responsive Web App).</li>
+          <li><strong>Developer Accounts:</strong> The client is responsible for providing fully verified business Apple App Store and Google Play Console accounts prior to launch. While our team will assist with the technical submission of the apps, we are not responsible for procuring business registration documents, DUNS numbers, or resolving legal entity verification delays with Apple/Google.</li>
+        </ul>
       </div>
-      <ul>
-        <li><strong>Paid advertising management</strong> (Google Ads, Facebook Ads).</li>
-        <li><strong>Physical vetting of tradespeople</strong> (The platform handles document uploads; manual verification is the responsibility of your internal admin team).</li>
-        <li><strong>Tradesperson Mobile App:</strong> Cross-platform Flutter app for iOS &amp; Android (push notifications, in-app chat) — not included in this SOW.</li>
-        <li><strong>A mobile application for Homeowners</strong> (The Homeowner experience will be a Mobile-Optimized Responsive Web App).</li>
-        <li><strong>Developer Accounts:</strong> The client is responsible for providing fully verified business Apple App Store and Google Play Console accounts prior to launch. While our team will assist with the technical submission of the apps, we are not responsible for procuring business registration documents, DUNS numbers, or resolving legal entity verification delays with Apple/Google.</li>
-      </ul>
     </section>
 
     <!-- Section 3 -->
     <section class="section">
-      <h2>3. Detailed Functional Requirements</h2>
-      <hr class="section-line">
-
-      <h3>3.1 Homeowner Journey (Consumer Facing)</h3>
+      <div class="section-lead table-group">
+        <h2>3. Detailed Functional Requirements</h2>
+        <hr class="section-line">
+        <h3>3.1 Homeowner Journey (Consumer Facing)</h3>
       <table>
         <thead>
           <tr><th>Feature</th><th>Description</th></tr>
@@ -82,40 +85,45 @@
           <tr><td>Review System</td><td>Homeowners can leave reviews (1-5 stars) and text. A moderation layer prevents spam and ensures only verified customers review.</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="callout note-box">
         <p><strong>Note — Geospatial Search (Technical Transparency):</strong> Our search implementation will use Google's Places/Maps APIs, which come with certain platform-level constraints — for example, a 50km maximum search radius per query, a cap of ~60 results per search, and usage-based pricing beyond Google's free monthly credit. We're confident building this using Google's documented capabilities, but exact real-world performance — search accuracy, speed at scale, and ongoing cost — can only be fully validated once we build and practically test it against live data during development. We'll share findings and any recommended adjustments as soon as we reach that stage.</p>
       </div>
 
-      <h3>3.2 Tradesperson Journey (B2B Facing)</h3>
-      <table>
-        <thead>
-          <tr><th>Feature</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Onboarding &amp; Vetting</td><td>Multi-step wizard to upload ID, Public Liability Insurance, and professional certifications. Accounts remain "Pending" until Admin approval.</td></tr>
-          <tr><td>Lead Management (Web)</td><td>Inbox to receive quote requests. Trades receive SMS notifications when a lead matches their category and radius.</td></tr>
-          <tr><td>Subscription Management</td><td>Integration with Stripe. Trades can upgrade/downgrade tiers (e.g., Basic, Pro, Premium) which affects their search ranking visibility.</td></tr>
-        </tbody>
-      </table>
+      <div class="table-group">
+        <h3>3.2 Tradesperson Journey (B2B Facing)</h3>
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Onboarding &amp; Vetting</td><td>Multi-step wizard to upload ID, Public Liability Insurance, and professional certifications. Accounts remain "Pending" until Admin approval.</td></tr>
+            <tr><td>Lead Management (Web)</td><td>Inbox to receive quote requests. Trades receive SMS notifications when a lead matches their category and radius.</td></tr>
+            <tr><td>Subscription Management</td><td>Integration with Stripe. Trades can upgrade/downgrade tiers (e.g., Basic, Pro, Premium) which affects their search ranking visibility.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <div class="callout note-box">
+      <div class="callout note-box page-start">
         <p><strong>Note — Tradesperson Onboarding &amp; Verification:</strong> We will fully build the tradesperson account creation and document upload/verification workflow as scoped above. As our delivery team is based in India, practically validating the verification flow end-to-end for your target market (correct ID formats, regional document types, and acceptance rules) will require your support — for example, sharing sample/test documents relevant to your region, or providing sandbox access to a verification vendor for that market. This ensures the flow is tested realistically, not just theoretically.</p>
         <p><strong>Note — Tradesperson Portal (Practical Validation):</strong> We have not yet seen the tradesperson portal live in a production environment. Full practical validation of workflows, edge cases, and real-world behaviour will only be possible once we build and test against live data during development.</p>
       </div>
 
-      <h3>3.3 Admin Back-Office (Internal)</h3>
-      <table>
-        <thead>
-          <tr><th>Feature</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Vetting Queue</td><td>Review documents, approve/reject applications, trigger welcome emails.</td></tr>
-          <tr><td>Dispute &amp; Moderation</td><td>Flagged review handling, account suspension, complaint management.</td></tr>
-          <tr><td>Guarantee Claims</td><td>Dashboard to process homeowner guarantee claims and track payouts.</td></tr>
-          <tr><td>Content CMS</td><td>Publish SEO articles, cost guides, and blog posts to the Advice Centre.</td></tr>
-        </tbody>
-      </table>
+      <div class="table-group">
+        <h3>3.3 Admin Back-Office (Internal)</h3>
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vetting Queue</td><td>Review documents, approve/reject applications, trigger welcome emails.</td></tr>
+            <tr><td>Dispute &amp; Moderation</td><td>Flagged review handling, account suspension, complaint management.</td></tr>
+            <tr><td>Guarantee Claims</td><td>Dashboard to process homeowner guarantee claims and track payouts.</td></tr>
+            <tr><td>Content CMS</td><td>Publish SEO articles, cost guides, and blog posts to the Advice Centre.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Section 4 -->
@@ -232,18 +240,26 @@
         <p>The following services are <strong>not included</strong> in the fixed development estimate above. These are approximate monthly charges and <strong>cannot be 100% locked</strong> at this stage — final amounts will vary based on scope at the time of engagement.</p>
         <ul>
           <li><strong>Content Writer:</strong> ~₹50,000/month (~$600 USD/month) — can be engaged from Day 1 if needed; however, full content production typically happens after the website is complete.</li>
-          <li><strong>SEO Specialist:</strong> ~₹50,000/month (~$600 USD/month) — technical SEO architecture will be built into the code during development; real SEO work (keyword campaigns, link building, ongoing optimization) begins <strong>only after the website is fully complete</strong>. Final agreed fixed amount or monthly charges will be based on prevailing rates at that time and may vary up or down.</li>
+          <li><strong>SEO Specialist:</strong> ~₹50,000/month (~$600 USD/month) — technical SEO architecture will be built into the code during development; ongoing SEO engagement is quoted separately. Final agreed fixed amount or monthly charges are subject to prevailing market rates and may vary upward or downward depending on scope and requirements.</li>
         </ul>
         <p><em>We have provided these approximate monthly figures for planning purposes. Actual engagement terms will be finalized closer to the relevant project phase.</em></p>
+      </div>
+
+      <h3>6.3 Post-Launch Support (3 Months Included)</h3>
+      <div class="callout note-box">
+        <p>Upon production launch and final UAT sign-off, the client will receive <strong>3 months of complimentary post-launch support</strong> covering critical defects and bug fixes within the scope delivered under this SOW.</p>
+        <p><strong>Included in support:</strong> Investigation and resolution of critical bugs, production issues, and defects in features built and delivered as part of this project.</p>
+        <p><strong>Not included in support:</strong> UI redesign, backend redevelopment, new feature development, scope changes, or enhancements beyond the original deliverables. These will require a separate agreement and quotation.</p>
       </div>
     </section>
 
     <!-- Section 7 -->
-    <section class="section">
-      <h2>7. Payment Terms &amp; Acceptance Criteria</h2>
-      <hr class="section-line">
-
-      <h3>7.1 Payment Schedule</h3>
+    <section class="section page-start">
+      <div class="section-lead">
+        <h2>7. Payment Terms &amp; Acceptance Criteria</h2>
+        <hr class="section-line">
+        <h3>7.1 Payment Schedule</h3>
+      </div>
       <ul>
         <li><strong>20% Retainer:</strong> Due upon signature of this SOW (Kickoff).</li>
         <li><strong>20% Milestone 1:</strong> Upon approval of Phase 1 (UI/UX Design &amp; Architecture).</li>
