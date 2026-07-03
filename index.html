@@ -30,7 +30,7 @@
 
       <h3>1.3 Delivery Objectives</h3>
       <ul>
-        <li><strong>Launch:</strong> Deliver a market-ready MVP web platform within 20 weeks of project kickoff.</li>
+        <li><strong>Launch:</strong> Deliver a market-ready MVP web platform within 24 weeks of project kickoff.</li>
         <li><strong>Monetization:</strong> Implement a robust, tiered subscription billing engine (via Stripe) for tradespeople from Day 1.</li>
         <li><strong>SEO Dominance:</strong> Architect the web platform using Next.js (Server-Side Rendering) to guarantee flawless SEO indexation of thousands of regional trade profiles (e.g., "Electricians in London").</li>
       </ul>
@@ -154,19 +154,21 @@
       <h3>5.1 Agile Methodology</h3>
       <p>We operate on a 2-week Agile Sprint cycle. The client will have access to a staging environment to review progress at the end of every sprint, ensuring full transparency and avoiding "end-of-project surprises."</p>
 
-      <h3>5.2 Milestone Timeline (Est. 20 Weeks)</h3>
-      <table>
+      <h3>5.2 Milestone Timeline (Est. 24 Weeks)</h3>
+      <div class="table-scroll">
+      <table class="timeline-table">
         <thead>
           <tr><th>Phase</th><th>Milestone Name</th><th>Key Deliverables</th><th>Duration</th></tr>
         </thead>
         <tbody>
-          <tr><td>Phase 1</td><td>Discovery &amp; Design</td><td>Brand guidelines, interactive UI/UX wireframes (Figma), database schema approval.</td><td>4 Weeks</td></tr>
-          <tr><td>Phase 2</td><td>Foundation &amp; Admin</td><td>Cloud infrastructure setup, user authentication, and Admin Vetting Back-Office MVP.</td><td>5 Weeks</td></tr>
-          <tr><td>Phase 3</td><td>Tradesperson Portal</td><td>Web onboarding, profile management, and Stripe subscription integration.</td><td>4 Weeks</td></tr>
-          <tr><td>Phase 4</td><td>Homeowner Search</td><td>Next.js frontend, Elasticsearch integration, search filters, and profile views.</td><td>5 Weeks</td></tr>
+          <tr><td>Phase 1</td><td>Discovery &amp; Design</td><td>Brand guidelines, interactive UI/UX wireframes (Figma), database schema approval.</td><td>5 Weeks</td></tr>
+          <tr><td>Phase 2</td><td>Foundation &amp; Admin</td><td>Cloud infrastructure setup, user authentication, and Admin Vetting Back-Office MVP.</td><td>6 Weeks</td></tr>
+          <tr><td>Phase 3</td><td>Tradesperson Portal</td><td>Web onboarding, profile management, and Stripe subscription integration.</td><td>5 Weeks</td></tr>
+          <tr><td>Phase 4</td><td>Homeowner Search</td><td>Next.js frontend, Elasticsearch integration, search filters, and profile views.</td><td>6 Weeks</td></tr>
           <tr><td>Phase 5</td><td>UAT, QA &amp; Launch</td><td>Penetration testing, load testing, and production deployment.</td><td>2 Weeks</td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <!-- Section 6 -->
@@ -174,9 +176,10 @@
       <h2>6. Investment &amp; Resource Allocation</h2>
       <hr class="section-line">
 
-      <p class="intro-text">The following is a transparent breakdown of the hours required to build this enterprise platform, utilizing a specialized offshore development team in India. Blended development rate is calculated at standard premium offshore rates ($10/hr).</p>
+      <p class="intro-text">The following is a transparent breakdown of the hours required to build this enterprise platform, utilizing a specialized offshore development team in India. Backend and frontend development (including QA) at $12/hr.</p>
 
       <h3>6.1 Development Team — Hourly Breakdown</h3>
+      <div class="table-scroll">
       <table class="budget-table">
         <colgroup>
           <col class="col-role">
@@ -194,18 +197,6 @@
         </thead>
         <tbody>
           <tr>
-            <td>Project Manager</td>
-            <td>Scrum master, client communication, sprint planning, requirements.</td>
-            <td>180</td>
-            <td>$900</td>
-          </tr>
-          <tr>
-            <td>Solutions Architect</td>
-            <td>System design, DB architecture, cloud setup, API design, security.</td>
-            <td>160</td>
-            <td>$1,600</td>
-          </tr>
-          <tr>
             <td>UI/UX Designer</td>
             <td>User journeys, wireframes, high-fidelity Figma designs (all web portals).</td>
             <td>132</td>
@@ -215,21 +206,22 @@
             <td>Sr. Backend Developer</td>
             <td>Node.js APIs, Elasticsearch, Stripe Connect, Admin portal logic.</td>
             <td>500</td>
-            <td>$5,000</td>
+            <td>$6,000</td>
           </tr>
           <tr>
             <td>Sr. Frontend Developer</td>
-            <td>Next.js homeowner portal, React tradesperson dashboard, CMS.</td>
-            <td>600</td>
-            <td>$6,000</td>
+            <td>Next.js homeowner portal, React tradesperson dashboard, CMS, manual testing, automated test scripts, and cross-browser compatibility.</td>
+            <td>650</td>
+            <td>$7,800</td>
           </tr>
           <tr class="total-row">
             <td colspan="2"><strong>TOTAL DEVELOPMENT INVESTMENT:</strong></td>
-            <td><strong>1,572 hrs</strong></td>
-            <td><strong>$14,150 USD</strong></td>
+            <td><strong>1,282 hrs</strong></td>
+            <td><strong>$14,450 USD</strong></td>
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div class="callout note-box">
         <p><strong>Note — Hosting &amp; Third-Party:</strong> AWS infrastructure, Stripe fees, Twilio/SendGrid, and domain costs are paid directly by the client and not included above.</p>
@@ -239,8 +231,6 @@
       <div class="callout warning-box">
         <p>The following services are <strong>not included</strong> in the fixed development estimate above. These are approximate monthly charges and <strong>cannot be 100% locked</strong> at this stage — final amounts will vary based on scope at the time of engagement.</p>
         <ul>
-          <li><strong>QA Engineer:</strong> ~₹45,000/month (~$540 USD/month) — primarily during UAT and pre-launch phases.</li>
-          <li><strong>DevOps Engineer:</strong> ~₹50,000/month (~$600 USD/month) — infrastructure maintenance and deployment support.</li>
           <li><strong>Content Writer:</strong> ~₹50,000/month (~$600 USD/month) — can be engaged from Day 1 if needed; however, full content production typically happens after the website is complete.</li>
           <li><strong>SEO Specialist:</strong> ~₹50,000/month (~$600 USD/month) — technical SEO architecture will be built into the code during development; real SEO work (keyword campaigns, link building, ongoing optimization) begins <strong>only after the website is fully complete</strong>. Final agreed fixed amount or monthly charges will be based on prevailing rates at that time and may vary up or down.</li>
         </ul>
@@ -277,7 +267,7 @@
       <div class="callout summary-box">
         <p><strong>The Tech:</strong> Next.js-powered responsive web platform with NestJS backend — fully optimized for SEO, mobile browsers, and scalable growth. No native mobile apps; all experiences delivered via responsive web.</p>
         <p><strong>The Value:</strong> Full ownership of revenue, user data, and SEO — scale without recurring vendor platform fees.</p>
-        <p><strong>The Investment:</strong> Core development at <strong>$14,150 USD</strong> (1,572 hrs) over a transparent 20-week Agile timeline. Additional QA, DevOps, content, and SEO services quoted separately on approximate monthly basis.</p>
+        <p><strong>The Investment:</strong> Core development at <strong>$14,450 USD</strong> (1,282 hrs) over a transparent 24-week Agile timeline. Additional content and SEO services quoted separately on approximate monthly basis.</p>
       </div>
     </section>
 
